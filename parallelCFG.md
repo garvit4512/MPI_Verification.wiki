@@ -13,30 +13,30 @@ This function advances the given process set to the only outgoing descendant of 
 
 For pCFGIterator.c, there are many functions of interest -
 
-1) bool pCFGIterator::runAnalysis_pCFG(const Function& func, NodeState* state, pCFG_Checkpoint* chkpt)
+1) `bool pCFGIterator::runAnalysis_pCFG(const Function& func, NodeState* state, pCFG_Checkpoint* chkpt)`
 This is the main function for pCFG, it marks the beginning of the pCFG analysis and constructs the pCFG graph for the MPI program.
 
-2) bool pCFGIterator::filterSendRecv(pCFGNode& pcfgn, set<unsigned int>& blockedPSets, 
+2) `bool pCFGIterator::filterSendRecv(pCFGNode& pcfgn, set<unsigned int>& blockedPSets, 
                                   set<unsigned int>& sendPSets,
                                   set<unsigned int>& recvPSets,
                                   set<unsigned int>& activePSets,
-                                  set<unsigned int>& releasedPSets)
+                                  set<unsigned int>& releasedPSets)`
 This function is used to find the MPI_Send and MPI_Recv calls in the MPI program, so that they can be added to the possible matchable sets (sendPSets and recvPsets) and their corresponding processes could be blocked.
 
-3) bool pCFGIterator::matchSendRecv(pCFGNode& pcfgn,
+3) `bool pCFGIterator::matchSendRecv(pCFGNode& pcfgn,
                                  set<unsigned int>& sendPSets,
                                  set<unsigned int>& recvPSets,
                                  set<unsigned int>& blockedPSets,
                                  set<unsigned int>& activePSets,
-                                 set<unsigned int>& releasedPSets)
+                                 set<unsigned int>& releasedPSets)`
 This function does the actual matching of the MPI_Send and MPI_Recv calls. It runs a loop over the sendPSets and recvPSets and returns true when a matching is found, releasing the corresponding processes
 
-4) bool pCFGIterator::matchStar(pCFGNode& pcfgn,
+4) `bool pCFGIterator::matchStar(pCFGNode& pcfgn,
                                  set<unsigned int>& sendPSets,
                                  set<unsigned int>& recvPSets,
                                  set<unsigned int>& blockedPSets,
                                  set<unsigned int>& activePSets,
-                                 set<unsigned int>& releasedPSets)
+                                 set<unsigned int>& releasedPSets)`
 This function is implemented to support non-determinism. It works similar to `matchSendRecv`, with the difference that it determines the possible matchable calls from the stack information stored for each pCFG node, and returns true if it finds a matching
 
 All the other functions are the same as in the original implementation.
