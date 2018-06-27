@@ -8,7 +8,7 @@ The original implementation was very basic which only worked for two communicati
 
 The pCFG implementation has two main source files (and headers) which have been extended - pCFG.c and pCFGIterator.c
 The important function in pCFG.c is the advanceOut function -
-void pCFGNode::advanceOut(unsigned int pSet)
+`void pCFGNode::advanceOut(unsigned int pSet)`
 This function advances the given process set to the only outgoing descendant of its current dataflow node, and is called whenever a process set is released to progress forward after being blocked on a communication call.
 
 For pCFGIterator.c, there are many functions of interest -
