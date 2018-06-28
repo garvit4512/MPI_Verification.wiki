@@ -3,13 +3,12 @@ The documentation for the ROSE compiler framework can be found here: http://rose
 The original implementation was very basic which only worked for two communication calls and used a lot of memory. The latest implementation comments out any code irrelevant to the MPI analysis and adds new variables to the pCFG node for non-deterministic MPI programs.
 
 1) Each pCFG node contains a stack of DataflowNode which helps to run a reachability analysis for non-deterministic programs.
-2) A `visited` vector tells which process set Dataflow has been visited, this helps to do dfs on the pCFG graph for the reachability analysis
+2) A `visited` vector tells which process set Dataflow has visited, this helps to do dfs on the pCFG graph for the reachability analysis
 3) `prev_send` and `prev_recv` are integers which tell the last Send/Recv call that has been matched
 
 The pCFG implementation has two main source files (and headers) which have been extended - pCFG.c and pCFGIterator.c
-The important function in pCFG.c is the advanceOut function -
-`void pCFGNode::advanceOut(unsigned int pSet)`
-This function advances the given process set to the only outgoing descendant of its current dataflow node, and is called whenever a process set is released to progress forward after being blocked on a communication call.
+The important function in pCFG.c is the advanceOut function - `void pCFGNode::advanceOut(unsigned int pSet)`. This function advances the given process set to the only outgoing descendant of its current dataflow node, and is called whenever a process set is released to progress forward after being blocked on a communication call.
+
 
 For pCFGIterator.c, there are many functions of interest -
 
